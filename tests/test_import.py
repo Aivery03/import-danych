@@ -139,5 +139,5 @@ def test_missing_file_and_missing_table(workdir, db_url):
 
 def test_unreachable_database(workdir):
     pytest.importorskip("psycopg")
-    cfg = load_config(make_config(workdir, "postgresql+psycopg://x:y@127.0.0.1:1/brak"))
+    cfg = load_config(make_config(workdir, "postgresql+psycopg://x:y@10.255.255.1:5432/brak?connect_timeout=2"))
     assert run_once(cfg) == EXIT_ERROR

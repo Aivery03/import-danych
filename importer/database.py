@@ -31,6 +31,8 @@ from .transform import PreparedRow, Rejected
 
 log = logging.getLogger(__name__)
 
+CONNECT_TIMEOUT = 10  # s – bez limitu Windows potrafi czekać na martwy serwer ponad 2 minuty
+
 
 @dataclass
 class WriteResult:
@@ -56,7 +58,7 @@ def short_error(exc: BaseException) -> str:
 def connect(url: str, retries: int = 3, delay: float = 5.0) -> Engine:
     """Tworzy połączenie i sprawdza je zapytaniem SELECT 1 (z ponowieniami)."""
     try:
-        engine = create_engine(url, pool_pre_ping=True)
+        engine = create_engine(url, pool_pre_ping=True, connect_args=_timeout_args(url))
     except (ArgumentError, NoSuchModuleError) as exc:
         raise ConfigError(f"Niepoprawny adres bazy {safe_url(url)}: {exc}") from exc
     except ImportError as exc:
@@ -84,6 +86,17 @@ def connect(url: str, retries: int = 3, delay: float = 5.0) -> Engine:
     raise DatabaseError(
         f"Nie udało się połączyć z bazą {safe_url(url)} po {retries} próbach: {short_error(last_error)}"
     )
+
+
+def _timeout_args(url: str) -> dict:
+    """Limit czasu nawiązania połączenia (chyba że podano go już w adresie)."""
+    try:
+        parsed = make_url(url)
+    except ArgumentError:
+        return {}
+    if parsed.get_backend_name() in ("postgresql", "mysql", "mariadb") and "connect_timeout" not in parsed.query:
+        return {"connect_timeout": CONNECT_TIMEOUT}
+    return {}
 
 
 def _fix_sqlite_transactions(engine: Engine) -> None:
