@@ -1,0 +1,11 @@
+id;nazwa;kategoria;cena;stan_magazynowy;aktywny;data_aktualizacji
+11;Tester okablowania;Narzędzia;159,00;5;tak;2026-12-02
+12;;Narzędzia;35,00;10;tak;2026-12-02
+13;Zaciskarka RJ45;Narzędzia;abc;8;tak;2026-12-02
+14;Ściągacz izolacji;Narzędzia;-20,00;3;tak;2026-12-02
+15;Lutownica;Narzędzia;120,00;2;może;2026-12-02
+16;Miernik uniwersalny;Narzędzia;210,00;1;tak;31.02.2026
+17;Etykieciarka;Narzędzia;299,00;4;tak
+11;Tester okablowania PRO;Narzędzia;189,00;3;tak;2026-12-03
+18;Kamera inspekcyjna;Narzędzia;349,00;2,5;tak;2026-12-03
+19;Wkrętak precyzyjny;Narzędzia;24,90;30;tak;2026-12-03

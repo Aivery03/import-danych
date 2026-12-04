@@ -1,0 +1,10 @@
+{
+  "wygenerowano": "2026-12-04T08:00:00Z",
+  "system": "sklep internetowy",
+  "produkty": [
+    {"sku": 2, "name": "Przełącznik 24-port PoE", "category": "Sieć", "price": 1249.99, "stock": 6, "active": true, "updated": "2026-12-04"},
+    {"sku": 5, "name": "Access point Wi-Fi 6", "category": "Sieć", "price": 529.00, "stock": 11, "active": true, "updated": "2026-12-04"},
+    {"sku": 9, "name": "Panel krosowy 24-port", "category": "Okablowanie", "price": 189.00, "stock": 5, "active": true, "updated": "2026-12-04"},
+    {"sku": 10, "name": "Wkładka światłowodowa SFP+", "category": "Sieć", "price": 119.00, "stock": 20, "active": true, "updated": "2026-12-04"}
+  ]
+}

@@ -1,0 +1,9 @@
+config.ini
+logs/
+odrzucone/
+dane/archiwum/
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/

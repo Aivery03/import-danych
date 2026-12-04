@@ -1,0 +1,33 @@
+# Bazy testowe do uruchomienia jednym poleceniem:  docker compose up -d
+# Tabela "produkty" tworzy się automatycznie przy pierwszym starcie (skrypty z sql/).
+# Usunięcie razem z danymi:                         docker compose down -v
+
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: importer
+      POSTGRES_PASSWORD: importer
+      POSTGRES_DB: magazyn
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./sql/schema_postgresql.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      - pgdata:/var/lib/postgresql/data
+
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_USER: importer
+      MYSQL_PASSWORD: importer
+      MYSQL_DATABASE: magazyn
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./sql/schema_mysql.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      - mysqldata:/var/lib/mysql
+
+volumes:
+  pgdata:
+  mysqldata:

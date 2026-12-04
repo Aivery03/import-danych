@@ -1,0 +1,9 @@
+id;nazwa;kategoria;cena;stan_magazynowy;aktywny;data_aktualizacji
+1;Kabel UTP kat. 6 (305 m);Okablowanie;489,00;12;tak;2026-11-28
+2;Przełącznik 24-port PoE;Sieć;1299,99;4;tak;2026-11-30
+3;Keystone RJ45 kat. 6;Okablowanie;9,50;250;tak;2026-11-15
+4;Patchcord 1 m;Okablowanie;6,20;180;tak;2026-11-15
+5;Access point Wi-Fi 6;Sieć;549,00;7;tak;2026-12-01
+6;Router 4G (wycofany);Sieć;399,00;0;nie;2026-06-10
+7;Szafa rack 12U;Szafy;899,00;2;tak;20.11.2026
+8;Zasilacz UPS 1500 VA;Zasilanie;1150,00;3;tak;2026-11-25
